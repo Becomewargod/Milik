@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>💖💖💖</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      overflow: hidden;
+    }
+
+    h1 {
+      color: #fff;
+      text-shadow: 0 0 10px rgba(255,255,255,0.8);
+    }
+
+    #typed {
+      margin-top: 20px;
+      font-size: 1.4em;
+      color: #fff;
+      text-shadow: 0 0 5px #ff1493;
+      white-space: pre-line;
+    }
+
+    #score {
+      margin-top: 10px;
+      font-size: 1.3em;
+      color: #fff;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 28px;
+      color: #ff5e78;
+      animation: floatUp 6s linear forwards;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+
+    @keyframes floatUp {
+      0% {transform: translateY(0); opacity: 1;}
+      100% {transform: translateY(-110vh); opacity: 0;}
+    }
+
+    #secret, #loveSecret {
+      display: none;
+      margin-top: 20px;
+      font-size: 1.4em;
+      color: #fff;
+      text-shadow: 0 0 5px #ff1493;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 15px;
+      background: #ff5e78;
+      color: white;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #ff2e5e;
+    }
+  </style>
+</head>
+<body>
+  <h1>Камиля! 💕</h1>
+  <div id="typed"></div>
+  <button onclick="toggleMusic()">⏯️ Музыка</button>
+  <div id="score">Поймано: 0</div>
+  <p id="secret">💖 Обожулька! 💖</p>
+  <p id="loveSecret">🌸 Ты нашла тайный код LOVE 🌸</p>
+
+  <audio id="bgmusic" src="Music.mp3" loop></audio>
+
+  <script>
+    // --- Автоматическое воспроизведение музыки ---
+    const music = document.getElementById("bgmusic");
+    
+    // Пытаемся запустить музыку автоматически
+    window.addEventListener('load', function() {
+      music.play().catch(function(error) {
+        console.log('Автовоспроизведение заблокировано: ', error);
+        // Если автовоспроизведение заблокировано, меняем текст кнопки
+        document.querySelector('button').textContent = '🎵 Включить музыку';
+      });
+    });
+
+    function toggleMusic() {
+      if (music.paused) {
+        music.play();
+        document.querySelector('button').textContent = '⏸️ Пауза';
+      } else {
+        music.pause();
+        document.querySelector('button').textContent = '▶️ Воспроизвести';
+      }
+    }
+
+    // --- Печатающийся текст ---
+    const text = "Милая, эта страничка сделана только для тебя 🌸\nКаждое сердечко здесь — это маленькое признание в любви 💕";
+    let i = 0;
+    function typeWriter() {
+      if (i < text.length) {
+        document.getElementById("typed").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 70);
+      }
+    }
+    typeWriter();
+
+    // --- Лови сердечки ---
+    let caught = 0;
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+
+      heart.onclick = () => {
+        caught++;
+        document.getElementById("score").innerText = "Поймано: " + caught;
+        heart.style.transform = "scale(2)";
+        heart.style.opacity = "0";
+        setTimeout(() => heart.remove(), 300);
+
+        if (caught >= 10) {
+          document.getElementById("secret").style.display = "block";
+        }
+      };
+
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 7000);
+    }
+    setInterval(createHeart, 1000);
+
+    // --- Пасхалка LOVE ---
+    let buffer = "";
+    document.addEventListener("keydown", e => {
+      buffer += e.key.toUpperCase();
+      if (buffer.includes("LOVE")) {
+        document.getElementById("loveSecret").style.display = "block";
+        buffer = "";
+      }
+      if (buffer.length > 10) buffer = buffer.slice(-4);
+    });
+  </script>
+</body>
+</html>
